@@ -23,13 +23,36 @@
         <a class="brand" href="#" aria-label="VideoBelajar beranda">
           <img src="assets/logo.svg" alt="VideoBelajar" />
         </a>
+
         <div class="nav-profile">
           <a class="nav-link" href="#kelas">Kategori</a>
-          <button class="profile-button" aria-label="Profil pengguna">
+          <button class="profile-button" aria-label="Anonymous">
             <img src="assets/avatar-user.png" alt="" />
           </button>
         </div>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <span class="menu-toggle__line" aria-hidden="true"></span>
+          <span class="menu-toggle__line" aria-hidden="true"></span>
+          <span class="menu-toggle__line" aria-hidden="true"></span>
+        </button>
       </nav>
+
+      <div class="mobile-menu" id="mobile-nav-drawer" hidden>
+        <div class="container mobile-menu__inner">
+          <a class="mobile-menu__link" href="#kelas">Kategori</a>
+          <button type="button" class="mobile-menu__profile">
+            <img src="assets/avatar-user.png" alt="" />
+            <span>Anonymous</span>
+          </button>
+        </div>
+      </div>
     </header>
 
     <main>
@@ -541,6 +564,39 @@
           });
         });
       });
+    </script>
+
+    <script>
+      const menuToggle = document.querySelector(".menu-toggle");
+      const mobileMenu = document.getElementById("mobile-nav-drawer");
+
+      if (menuToggle && mobileMenu) {
+        const setMenuState = (open) => {
+          menuToggle.setAttribute("aria-expanded", String(open));
+          menuToggle.setAttribute(
+            "aria-label",
+            open ? "Tutup menu navigasi" : "Buka menu navigasi",
+          );
+          mobileMenu.hidden = !open;
+        };
+
+        menuToggle.addEventListener("click", () => {
+          const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+          setMenuState(!isOpen);
+        });
+
+        mobileMenu.querySelectorAll("a, button").forEach((item) => {
+          item.addEventListener("click", () => setMenuState(false));
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") setMenuState(false);
+        });
+
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 768) setMenuState(false);
+        });
+      }
     </script>
   </body>
 </html>
