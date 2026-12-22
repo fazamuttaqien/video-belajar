@@ -292,11 +292,12 @@ input {
 }
 
 .hero {
-  background: #263342 url("assets/hero-banner.png") center / cover no-repeat;
+  background: #263342 url("assets/images/hero-banner.png") center / cover
+    no-repeat;
 }
 
 .newsletter-banner {
-  background: #263342 url("assets/banner-cta.jpg") center / cover no-repeat;
+  background: #263342 url("assets/images/banner-cta.jpg") center / cover no-repeat;
 }
 
 .hero-shade,
