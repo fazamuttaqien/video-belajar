@@ -104,21 +104,5 @@
         </form>
       </section>
     </main>
-
-    <script>
-      document.querySelectorAll(".password-toggle").forEach((button) => {
-        button.addEventListener("click", () => {
-          const input = document.getElementById(button.dataset.target);
-          const isVisible = input.type === "text";
-          input.type = isVisible ? "password" : "text";
-          button.classList.toggle("is-visible", !isVisible);
-          button.setAttribute("aria-pressed", String(!isVisible));
-          button.setAttribute(
-            "aria-label",
-            isVisible ? "Tampilkan kata sandi" : "Sembunyikan kata sandi",
-          );
-        });
-      });
-    </script>
   </body>
 </html>

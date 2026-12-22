@@ -142,23 +142,6 @@
         </form>
       </section>
     </main>
-
-    <script>
-      document.querySelectorAll(".password-toggle").forEach((button) => {
-        button.addEventListener("click", () => {
-          const input = document.getElementById(button.dataset.target);
-          const isVisible = input.type === "text";
-          input.type = isVisible ? "password" : "text";
-          button.classList.toggle("is-visible", !isVisible);
-          button.setAttribute("aria-pressed", String(!isVisible));
-          button.setAttribute(
-            "aria-label",
-            isVisible ? "Tampilkan kata sandi" : "Sembunyikan kata sandi",
-          );
-        });
-      });
-    </script>
-
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.10.1/build/js/intlTelInput.min.js"></script>
 
     <script>
@@ -168,8 +151,10 @@
         initialCountry: "id",
         separateDialCode: true,
         countrySearch: true,
+        countryOrder: ["id", "sg", "my", "us"],
         nationalMode: true,
-        preferredCountries: ["id", "sg", "my", "us"],
+        // preferredCountries: ["id", "sg", "my", "us"],
+
         loadUtils: () =>
           import("https://cdn.jsdelivr.net/npm/intl-tel-input@25.10.1/build/js/utils.js"),
       });

@@ -1,17 +1,20 @@
+/* ==========================================================================
+   1. DESIGN TOKENS & BASE
+   ========================================================================== */
 :root {
   color-scheme: light;
   --page-background: #fffdf3;
   --surface: #ffffff;
-  --text-primary: #252525;
+  --text-primary: #222325;
   --text-secondary: #858585;
-  --text-muted: #a2a2a2;
   --border: #e4e4e4;
   --required: #ed634f;
-  --green: #35c94b;
+  --green: #3ecf4c;
   --green-light: #e9fbe6;
   --green-text: #43c75a;
   --button-text: #ffffff;
 
+  --radius: 10px;
   --container: 1200px;
   --font-body: "DM Sans", Arial, sans-serif;
   --font-heading: "Poppins", "DM Sans", Arial, sans-serif;
@@ -45,6 +48,9 @@ select {
   margin-inline: auto;
 }
 
+/* ==========================================================================
+   2. HEADER
+   ========================================================================== */
 .site-header {
   height: 81px;
   background: var(--surface);
@@ -71,6 +77,9 @@ select {
   object-fit: contain;
 }
 
+/* ==========================================================================
+   3. REGISTRATION CARD & FORM
+   ========================================================================== */
 .page-shell {
   min-height: 100vh;
   display: flex;
@@ -134,7 +143,7 @@ select {
   letter-spacing: 0.1px;
 }
 
-.form-field label>span {
+.form-field label > span {
   color: var(--required);
   font-weight: 700;
 }
@@ -150,7 +159,9 @@ select {
   background: #ffffff;
   color: var(--text-primary);
   font-size: 16px;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .form-field input:focus {
@@ -158,49 +169,89 @@ select {
   box-shadow: 0 0 0 3px rgb(53 201 75 / 10%);
 }
 
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 48px;
+}
+
+/* ==========================================================================
+   4. INTERNATIONAL TELEPHONE INPUT (ITI)
+   ========================================================================== */
 .iti {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
   width: 100%;
+  min-width: 0;
 }
 
-.iti input {
-  width: 100%;
+.iti__country-container {
+  position: static !important;
+  inset: auto !important;
+  display: flex;
+  flex: 0 0 auto;
+  width: auto !important;
   height: 48px;
-  padding: 10px 12px 10px 36px !important;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background: #fff;
-  font-size: 15px;
-  color: #1e293b;
-  outline: none;
-  transition: all 0.2s ease;
+  padding: 0 !important;
 }
 
-.iti input:focus {
+.iti__selected-country {
+  width: 100px;
+  height: 48px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.iti__selected-country:focus-visible {
+  outline: 2px solid #9bd9a4;
+  outline-offset: 2px;
+}
+
+.iti__selected-country-primary {
+  height: 100%;
+}
+
+.iti__selected-dial-code {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.iti input.iti__tel-input {
+  flex: 1 1 0;
+  width: auto !important;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px !important;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 16px;
+  box-sizing: border-box;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.iti input.iti__tel-input:focus {
   border-color: #9bd9a4;
   box-shadow: 0 0 0 3px rgb(53 201 75 / 10%);
 }
 
-.iti__selected-country {
-  padding: 0 10px;
-  background: #f8fafc;
-  border-right: 1px solid #e2e8f0;
-}
-
-.iti__selected-country-primary {
-  height: 46px;
-}
-
-.iti__selected-dial-code {
-  font-size: 14px;
-  color: #334155;
-  font-weight: 600;
-}
-
 .iti__dropdown-content {
+  margin-top: 5px;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
+  background: #ffffff;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-  margin-top: 5px;
 }
 
 .iti__country-list {
@@ -220,42 +271,24 @@ select {
   background: #dbeafe;
 }
 
+.iti__search-icon {
+  display: none !important;
+}
+
 .iti__search-input {
-  background-color: blue;
-  padding: 10px;
+  display: block !important;
+  width: 100%;
+  padding: 10px 12px;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   outline: none;
+  background: #ffffff;
   font-size: 14px;
 }
 
-.password-field {
-  position: relative;
-}
-
-.password-field input {
-  padding-right: 48px;
-}
-
-.forgot-row {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: -2px;
-  margin-bottom: 24px;
-}
-
-.forgot-row a {
-  color: #777777;
-  font-size: 16px;
-  line-height: 1.4;
-  text-decoration: none;
-}
-
-.forgot-row a:hover {
-  color: var(--text-primary);
-  text-decoration: underline;
-}
-
+/* ==========================================================================
+   5. BUTTONS & SEPARATOR
+   ========================================================================== */
 .button {
   display: flex;
   align-items: center;
@@ -263,19 +296,21 @@ select {
   width: 100%;
   min-height: 43px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius);
   font-size: 16px;
   font-weight: 700;
   line-height: 1.4;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: filter 150ms ease, transform 150ms ease;
+  transition:
+    filter 150ms ease,
+    transform 150ms ease;
 }
 
 .button:hover,
 .google-button:hover {
-  filter: brightness(0.98);
+  filter: brightness(0.96);
 }
 
 .button:active,
@@ -300,7 +335,7 @@ select {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 9px;
-  margin: 24px 0 24px;
+  margin: 24px 0;
 }
 
 .separator span {
@@ -323,18 +358,22 @@ select {
   width: 100%;
   min-height: 43px;
   border: 1px solid #e8e8e8;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: #ffffff;
   color: #55565a;
   font-size: 16px;
   font-weight: 700;
   text-decoration: none;
-  transition: filter 150ms ease, transform 150ms ease;
+  transition:
+    filter 150ms ease,
+    transform 150ms ease;
 }
 
+/* ==========================================================================
+   6. RESPONSIVE
+   ========================================================================== */
 @media (max-width: 600px) {
   .page-shell {
-    min-height: 100vh;
     align-items: flex-start;
     padding: 16px 12px;
   }
@@ -356,13 +395,7 @@ select {
     margin-top: 30px;
   }
 
-  .phone-row {
-    grid-template-columns: 132px minmax(0, 1fr);
-    gap: 12px;
-  }
-
   .form-field label,
-  .forgot-row a,
   .separator p,
   .button,
   .google-button {
@@ -372,20 +405,6 @@ select {
 
 @media (max-width: 360px) {
   .registration-card {
-    padding-right: 16px;
-    padding-left: 16px;
-  }
-
-  .phone-row {
-    grid-template-columns: 118px minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  .indonesia-flag {
-    flex-basis: 36px;
-  }
-
-  .indonesia-flag span {
-    left: 6px;
+    padding-inline: 16px;
   }
 }
