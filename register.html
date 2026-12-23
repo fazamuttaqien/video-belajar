@@ -81,6 +81,27 @@
                 autocomplete="new-password"
                 required
               />
+              <button
+                type="button"
+                class="toggle-btn"
+                data-target="password"
+                aria-label="Tampilkan password"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
             </div>
           </div>
 
@@ -91,12 +112,34 @@
             <div class="password-field">
               <input
                 id="confirm-password"
-                name="confirmPassword"
+                name="confirm-password"
                 type="password"
                 autocomplete="new-password"
                 required
               />
+              <button
+                type="button"
+                class="toggle-btn"
+                data-target="confirm-password"
+                aria-label="Tampilkan konfirmasi password"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
             </div>
+            <div id="status-message" class="status-msg"></div>
           </div>
 
           <button class="button button-primary" type="submit">Daftar</button>
@@ -158,6 +201,64 @@
         loadUtils: () =>
           import("https://cdn.jsdelivr.net/npm/intl-tel-input@25.10.1/build/js/utils.js"),
       });
+    </script>
+
+    <script>
+      const iconShow = `
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+      <circle cx="12" cy="12" r="3"></circle>
+    `;
+      const iconHide = `
+      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+      <line x1="1" y1="1" x2="23" y2="23"></line>
+    `;
+
+      // Toggle untuk semua tombol dengan class .toggle-btn
+      document.querySelectorAll(".toggle-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetInput = document.getElementById(btn.dataset.target);
+          const svg = btn.querySelector("svg");
+          const isPassword = targetInput.type === "password";
+
+          targetInput.type = isPassword ? "text" : "password";
+          svg.innerHTML = isPassword ? iconHide : iconShow;
+          btn.setAttribute(
+            "aria-label",
+            isPassword ? "Sembunyikan password" : "Tampilkan password",
+          );
+        });
+      });
+
+      // Validasi kecocokan password secara real-time
+      const passwordInput = document.getElementById("password");
+      const confirmInput = document.getElementById("confirm-password");
+      const statusMsg = document.getElementById("status-message");
+
+      function checkMatch() {
+        const pass = passwordInput.value;
+        const confirm = confirmInput.value;
+
+        confirmInput.classList.remove("match", "mismatch");
+        statusMsg.classList.remove("match", "mismatch");
+
+        if (!confirm) {
+          statusMsg.textContent = "";
+          return;
+        }
+
+        if (pass === confirm) {
+          confirmInput.classList.add("match");
+          statusMsg.classList.add("match");
+          statusMsg.textContent = "✓ Password cocok";
+        } else {
+          confirmInput.classList.add("mismatch");
+          statusMsg.classList.add("mismatch");
+          statusMsg.textContent = "✕ Password tidak cocok";
+        }
+      }
+
+      passwordInput.addEventListener("input", checkMatch);
+      confirmInput.addEventListener("input", checkMatch);
     </script>
   </body>
 </html>

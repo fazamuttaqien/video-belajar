@@ -177,23 +177,23 @@ select {
   padding-right: 48px;
 }
 
-.password-toggle {
+.password-toggle-btn {
   position: absolute;
-  top: 0;
-  right: 0;
-  display: grid;
-  width: 46px;
-  height: 48px;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 0 6px 6px 0;
-  background: transparent;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
   cursor: pointer;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
 }
 
-.password-toggle.is-visible .eye-icon::after {
-  display: none;
+.password-toggle-btn:hover {
+  color: #111827;
 }
 
 .forgot-row {

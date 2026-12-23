@@ -177,6 +177,39 @@ select {
   padding-right: 48px;
 }
 
+.toggle-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.toggle-btn:hover {
+  color: #111827;
+}
+
+.status-msg {
+  font-size: 13px;
+  margin-top: 6px;
+  min-height: 18px;
+}
+
+.status-msg.match {
+  color: #16a34a;
+}
+
+.status-msg.mismatch {
+  color: #dc2626;
+}
+
 /* ==========================================================================
    4. INTERNATIONAL TELEPHONE INPUT (ITI)
    ========================================================================== */
